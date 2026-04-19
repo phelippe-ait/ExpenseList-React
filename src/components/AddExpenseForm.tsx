@@ -101,6 +101,8 @@ const AddExpenseForm: React.FC<AddExpenseFormProps> = ({ onAddExpense }) => {
             <option value="Bills">Bills 🧾</option>
             <option value="Health">Health 🏥</option>
             <option value="Other">Other 📦</option>
+            <option value="Income">Income 💰</option>
+            <option value="NewCategory">New Category ➕</option>
           </select>
         </div>
       </div>
