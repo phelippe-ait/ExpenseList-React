@@ -93,15 +93,16 @@ const AddExpenseForm: React.FC<AddExpenseFormProps> = ({ onAddExpense }) => {
             value={category} 
             onChange={(e) => setCategory(e.target.value)}
           >
-            <option value="Food">Food 🍔</option>
-            <option value="Transport">Transport 🚗</option>
-            <option value="Leisure">Leisure 🎬</option>
-            <option value="Utilities">Utilities 💡</option>
-            <option value="Shopping">Shopping 🛍️</option>
             <option value="Bills">Bills 🧾</option>
+            <option value="Food">Food 🍔</option>
             <option value="Health">Health 🏥</option>
-            <option value="Other">Other 📦</option>
             <option value="Income">Income 💰</option>
+            <option value="Leisure">Leisure 🎬</option>
+            <option value="Shopping">Shopping 🛍️</option>
+            <option value="Transport">Transport 🚗</option>
+            <option value="Utilities">Utilities 💡</option>
+            <option value="Other">Other 📦</option>
+            <option value="NewCategory">New Category...</option>
           </select>
         </div>
       </div>
