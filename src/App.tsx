@@ -18,8 +18,10 @@ function App() {
     return [];
   });
 
-  // We set an initial total balance. In a real app, this might come from a backend or calculated differently.
   const [balance] = useState<number>(3000); 
+
+  // Track the active tab ('dashboard' or 'transactions')
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'transactions'>('dashboard'); 
 
   // --- USE EFFECT (Side Effects) ---
   // useEffect runs every time the 'expenses' array changes.
@@ -51,14 +53,33 @@ function App() {
     <div className="app-container">
       <h1 className="app-title">Vault</h1>
       
-      {/* We pass our state data as 'props' to the Dashboard */}
-      <Dashboard expenses={expenses} balance={balance} />
+      <div className="tabs">
+        <button 
+          className={`tab-btn ${activeTab === 'dashboard' ? 'active' : ''}`}
+          onClick={() => setActiveTab('dashboard')}
+        >
+          Dashboard
+        </button>
+        <button 
+          className={`tab-btn ${activeTab === 'transactions' ? 'active' : ''}`}
+          onClick={() => setActiveTab('transactions')}
+        >
+          Transactions
+        </button>
+      </div>
       
-      {/* We pass our function handler as 'props' to the form so it can send data back */}
-      <AddExpenseForm onAddExpense={handleAddExpense} />
-      
-      {/* Transaction list receives the expenses and the delete function */}
-      <TransactionList expenses={expenses} onDeleteExpense={handleDeleteExpense} />
+      {activeTab === 'dashboard' ? (
+        <>
+          {/* We pass our state data as 'props' to the Dashboard */}
+          <Dashboard expenses={expenses} balance={balance} />
+          
+          {/* We pass our function handler as 'props' to the form so it can send data back */}
+          <AddExpenseForm onAddExpense={handleAddExpense} />
+        </>
+      ) : (
+        /* Transaction list receives the expenses and the delete function */
+        <TransactionList expenses={expenses} onDeleteExpense={handleDeleteExpense} />
+      )}
     </div>
   );
 }
